@@ -1,0 +1,503 @@
+﻿<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#13306F">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Exim Mobile Â· Connected Mockup</title>
+  <link rel="preload" as="image" href="assets/img/login-bg.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css?v=20261022f">
+  <link rel="stylesheet" href="assets/css/screens.css?v=20261022f">
+  <link rel="stylesheet" href="assets/css/theme.css?v=20261022f">
+</head>
+<body>
+
+<div class="stage">
+  <!-- ===================== PHONE (the actual mobile app) ===================== -->
+  <div class="phone" id="phone">
+
+    <!-- =================================================================
+         SIGN-IN  (LandingPage)
+         ================================================================= -->
+
+    <!-- Welcome: existing customer or new to Exim -->
+    <section class="screen screen-auth" id="screen-welcome" aria-label="Welcome"></section>
+
+    <!-- Sign in: username + password -->
+    <section class="screen screen-auth" id="screen-login" aria-label="Sign in"></section>
+
+    <!-- SMS code (OTP) -->
+    <section class="screen screen-auth" id="screen-otp" aria-label="SMS code"></section>
+
+    <!-- Create mPIN (enter + confirm) -->
+    <section class="screen screen-auth" id="screen-create-pin" aria-label="Create your PIN"></section>
+
+    <!-- Biometric unlock set-up -->
+    <section class="screen screen-auth" id="screen-bio" aria-label="Biometric unlock"></section>
+
+    <!-- Unlock (returning customer on this device) -->
+    <section class="screen screen-unlock" id="screen-unlock" aria-label="Enter your PIN"></section>
+
+    <!-- Step wizards: open account, self-registration, forgot username / password / PIN -->
+    <section class="screen screen-auth" id="screen-wizard" aria-label="Steps"></section>
+    <section class="screen screen-auth" id="screen-open" aria-label="Open an account"></section>
+    <section class="screen screen-scan fp-scan" id="screen-fpscan" aria-label="Scan your fingers"></section>
+
+    <!-- =================================================================
+         CARDS  (Card Manage folder)
+         ================================================================= -->
+    <section class="screen screen-auth" id="screen-cards-verify" aria-label="Manage your cards"></section>
+    <section class="screen screen-soft" id="screen-cards" aria-label="Cards">
+      <header class="home-head" id="cardsHead">
+        <div class="brand">
+          <span class="avatar" data-action="profile" role="button" tabindex="0" aria-label="My profile"><i data-icon="userFill"></i></span>
+          <div class="greet-wrap">
+            <p class="greet">Good Morning!</p>
+            <p class="greet-name">—</p>
+          </div>
+        </div>
+      </header>
+      <header class="appbar" id="cardsBar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Cards</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll cards-body">
+        <div class="cards-stage">
+          <div class="cards-track" id="cardsTrack"></div>
+        </div>
+        <div class="cards-dots" id="cardsDots"></div>
+        <div class="card-details" id="cardDetails"></div>
+      </div>
+      <!-- same bottom navigation as the Dashboard, Cards selected -->
+      <nav class="tabbar">
+        <button class="tab" data-action="home"><i data-icon="home"></i><span>Home</span></button>
+        <button class="tab" data-action="transfersHub"><i data-icon="transfer"></i><span>Transfers</span></button>
+        <button class="tab tab-pay" data-action="openScanner" aria-label="Scan and pay">
+          <span class="pay-fab"><i data-icon="scan"></i></span><span>Pay</span>
+        </button>
+        <button class="tab active" aria-current="page"><i data-icon="cards"></i><span>Cards</span></button>
+        <button class="tab" data-action="moreMenu"><i data-icon="more"></i><span>More</span></button>
+      </nav>
+    </section>
+    <section class="screen screen-soft" id="screen-card-pin" aria-label="Activate or reset PIN">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Activate / Reset PIN</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll cf-body" id="cardPinBody"></div>
+      <div class="kb-foot" id="cardPinFoot"></div>
+    </section>
+    <section class="screen screen-soft" id="screen-card-block" aria-label="Permanent block">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Permanent Block</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll cf-body" id="cardBlockBody"></div>
+      <div class="kb-foot" id="cardBlockFoot"></div>
+    </section>
+    <!-- Lock screen â†’ More: Privacy Policy Â· Deposit Calculator -->
+    <section class="screen screen-soft" id="screen-privacy" aria-label="Privacy Policy">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Privacy Policy</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll pp-body" id="privacyBody"></div>
+    </section>
+    <section class="screen screen-soft" id="screen-depcalc" aria-label="Deposit Calculator">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Deposit Calculator</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll dc-body" id="calcBody"></div>
+    </section>
+    <section class="screen screen-light screen-result" id="screen-card-done" aria-label="Card request done">
+      <div class="scroll res-body" id="cardDoneBody"></div>
+      <div class="res-foot" id="cardDoneFoot"></div>
+    </section>
+
+    <!-- =================================================================
+         DASHBOARD  (DashboardBill home)
+         ================================================================= -->
+    <section class="screen screen-home" id="screen-home" aria-label="Home">
+      <div class="scroll home-scroll">
+        <header class="home-head">
+          <div class="brand">
+            <span class="avatar" data-action="profile" role="button" tabindex="0" aria-label="My profile"><i data-icon="userFill"></i></span>
+            <div class="greet-wrap">
+              <p class="greet" id="greet">Good Morning!</p>
+              <p class="greet-name" id="greetName">â€”</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button class="round-btn" data-action="notifications" aria-label="Notifications"><i data-icon="bell"></i><span class="badge" id="badgeBell">0</span></button>
+          </div>
+        </header>
+
+        <section class="accounts-block" aria-label="Accounts">
+          <div class="acc-track" id="accTrack"></div>
+          <div class="dots" id="accDots"></div>
+        </section>
+
+        <section class="ql-panel">
+          <h2>Quick Links</h2>
+          <div class="ql-grid" id="quickLinks"></div>
+        </section>
+
+        <section class="tx-panel" aria-label="Recent transactions">
+          <div class="tx-head"><h2>Recent Transactions</h2><button data-action="allTransactions">See all</button></div>
+          <div id="recentTx"></div>
+        </section>
+      </div>
+
+      <nav class="tabbar">
+        <button class="tab active" aria-current="page"><i data-icon="home"></i><span>Home</span></button>
+        <button class="tab" data-action="transfersHub"><i data-icon="transfer"></i><span>Transfers</span></button>
+        <button class="tab tab-pay" data-action="openScanner" aria-label="Scan and pay">
+          <span class="pay-fab"><i data-icon="scan"></i></span><span>Pay</span>
+        </button>
+        <button class="tab" data-action="openCards"><i data-icon="cards"></i><span>Cards</span></button>
+        <button class="tab" data-action="moreMenu"><i data-icon="more"></i><span>More</span></button>
+      </nav>
+    </section>
+
+    <!-- =================================================================
+         ACCOUNT WORKSPACE  (Dashboard → tap an account card)
+         The tapped account only on top, then Transactions / Details tabs + Manage.
+         Dormant accounts: activation banner → Review → mPIN → result.
+         ================================================================= -->
+    <section class="screen screen-home" id="screen-account" aria-label="Account">
+      <div class="scroll home-scroll ws-scroll" id="wsScroll">
+        <header class="home-head">
+          <div class="brand">
+            <span class="avatar" data-action="profile" role="button" tabindex="0" aria-label="My profile"><i data-icon="userFill"></i></span>
+            <div class="greet-wrap">
+              <p class="greet" id="wsGreet">Good Morning!</p>
+              <p class="greet-name" id="wsName">—</p>
+            </div>
+          </div>
+        </header>
+
+        <section class="accounts-block" aria-label="Accounts">
+          <div class="acc-track ws-one" id="wsTrack"></div>
+        </section>
+
+        <div id="wsBody"></div>
+      </div>
+
+      <nav class="tabbar">
+        <button class="tab active" data-action="home" aria-label="Home"><i data-icon="home"></i><span>Home</span></button>
+        <button class="tab" data-action="transfersHub"><i data-icon="transfer"></i><span>Transfers</span></button>
+        <button class="tab tab-pay" data-action="openScanner" aria-label="Scan and pay">
+          <span class="pay-fab"><i data-icon="scan"></i></span><span>Pay</span>
+        </button>
+        <button class="tab" data-action="openCards"><i data-icon="cards"></i><span>Cards</span></button>
+        <button class="tab" data-action="moreMenu"><i data-icon="more"></i><span>More</span></button>
+      </nav>
+    </section>
+
+    <!-- =================================================================
+         TRANSFERS  (tab bar → Transfers): more options + pay a favourite
+         ================================================================= -->
+    <section class="screen screen-home" id="screen-transfers" aria-label="Transfers">
+      <div class="scroll home-scroll tr-scroll">
+        <header class="home-head">
+          <div class="brand">
+            <span class="avatar" data-action="profile" role="button" tabindex="0" aria-label="My profile"><i data-icon="userFill"></i></span>
+            <div class="greet-wrap">
+              <p class="greet">Good Morning!</p>
+              <p class="greet-name">—</p>
+            </div>
+          </div>
+        </header>
+        <section class="tr-panel">
+          <h2>More options</h2>
+          <div class="tr-grid" id="trOptions"></div>
+        </section>
+        <section class="tr-fav">
+          <h2>Pay Favourite</h2>
+          <div id="trFavs"></div>
+        </section>
+      </div>
+
+      <nav class="tabbar">
+        <button class="tab" data-action="home"><i data-icon="home"></i><span>Home</span></button>
+        <button class="tab active" aria-current="page"><i data-icon="transfer"></i><span>Transfers</span></button>
+        <button class="tab tab-pay" data-action="openScanner" aria-label="Scan and pay">
+          <span class="pay-fab"><i data-icon="scan"></i></span><span>Pay</span>
+        </button>
+        <button class="tab" data-action="openCards"><i data-icon="cards"></i><span>Cards</span></button>
+        <button class="tab" data-action="moreMenu"><i data-icon="more"></i><span>More</span></button>
+      </nav>
+    </section>
+
+    <!-- Dormant account: review before activating -->
+    <section class="screen screen-soft" id="screen-acc-review" aria-label="Review account activation">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Review</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll page-body" id="arBody"></div>
+      <div class="page-foot" id="arFoot"></div>
+    </section>
+
+    <!-- Dormant account: activated, or visit a branch -->
+    <section class="screen screen-soft" id="screen-acc-result" aria-label="Account activation result">
+      <div class="scroll ares-body" id="aresBody"></div>
+      <div class="page-foot" id="aresFoot"></div>
+    </section>
+
+    <!-- =================================================================
+         SCAN & PAY  (SanPay)
+         ================================================================= -->
+    <section class="screen screen-scan" id="screen-scan" aria-label="Scan to pay">
+      <div class="cam" id="cam">
+        <video id="camVideo" playsinline muted autoplay hidden></video>
+        <div class="cam-scene"></div>
+        <div class="cam-grain"></div>
+        <div class="flash-glow"></div>
+      </div>
+
+      <header class="scan-head">
+        <button class="glass-btn" data-action="closeScanner" aria-label="Close"><i data-icon="x"></i></button>
+        <h1>Scan to pay</h1>
+        <button class="glass-btn" id="flashBtn" data-action="toggleFlash" aria-label="Flash"><i data-icon="zap"></i></button>
+      </header>
+
+      <div class="scan-center">
+        <div class="scan-frame" id="scanFrame" data-action="nextQr">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <div class="qr-slot" id="qrSlot"></div>
+          <div class="scan-line"></div>
+          <div class="scan-ok"><i data-icon="check"></i></div>
+        </div>
+        <p class="scan-hint" id="scanHint">Point the camera at the merchant's QR code</p>
+        <button class="btn btn-white btn-sm" id="scanRetry" data-action="scanRetry" hidden>Try again</button>
+      </div>
+
+      <div class="scan-actions">
+        <button class="glass-pill" data-action="openGallery"><i data-icon="image"></i>Upload from Gallery</button>
+        <button class="glass-pill" data-action="openLipa"><i data-icon="keypad"></i>Enter Lipa Namba</button>
+        <input type="file" id="galleryInput" accept="image/*" hidden>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         BILLS  (DashboardBill bills)
+         ================================================================= -->
+    <!-- =================================================================
+         TRANSACTION BUNDLES  (Mockup/Bundle Â· Bundle API ICD 1.0)
+         ================================================================= -->
+    <section class="screen screen-soft" id="screen-bundles" aria-label="Bundles">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Bundles</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll page-body bd-body" id="bundlesBody"></div>
+    </section>
+    <section class="screen screen-soft" id="screen-bundle-detail" aria-label="Bundle details">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1 id="bundleDetailTitle">Bundle</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll page-body bd-body" id="bundleDetailBody"></div>
+      <div class="page-foot bd-foot" id="bundleDetailFoot"></div>
+    </section>
+    <section class="screen screen-soft" id="screen-my-bundle" aria-label="My bundle">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>My bundle</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll page-body bd-body" id="myBundleBody"></div>
+    </section>
+    <section class="screen screen-light screen-result" id="screen-bundle-done" aria-label="Bundle cancelled">
+      <div class="scroll res-body" id="bundleDoneBody"></div>
+      <div class="res-foot" id="bundleDoneFoot"></div>
+    </section>
+
+    <!-- one biller: reference number, favourites and recent payments (Send to Wallet layout) -->
+    <section class="screen screen-soft" id="screen-biller" aria-label="Biller">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1 id="billerTitle">Biller</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll page-body biller-body" id="billerBody"></div>
+    </section>
+    <section class="screen screen-soft" id="screen-bills" aria-label="Pay bills">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Pay bills</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="page-body" style="flex:none;padding-bottom:4px">
+        <label class="search"><i data-icon="search"></i><input type="search" id="billSearch" autocomplete="off" placeholder="Search billers e.g. LUKU, DStv, TRA"></label>
+      </div>
+      <div class="scroll page-body" id="billsBody"></div>
+
+      <!-- same bottom navigation as the Dashboard -->
+      <nav class="tabbar">
+        <button class="tab" data-action="home"><i data-icon="home"></i><span>Home</span></button>
+        <button class="tab" data-action="transfersHub"><i data-icon="transfer"></i><span>Transfers</span></button>
+        <button class="tab tab-pay" data-action="openScanner" aria-label="Scan and pay">
+          <span class="pay-fab"><i data-icon="scan"></i></span><span>Pay</span>
+        </button>
+        <button class="tab" data-action="openCards"><i data-icon="cards"></i><span>Cards</span></button>
+        <button class="tab" data-action="moreMenu"><i data-icon="more"></i><span>More</span></button>
+      </nav>
+    </section>
+
+    <!-- =================================================================
+         SEND TO BANK  (SendBank)
+         ================================================================= -->
+    <section class="screen screen-soft" id="screen-send-bank" aria-label="Send to bank">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Send to bank</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll page-body" id="sendBankBody"></div>
+      <div class="page-foot" id="sendBankFoot"></div>
+    </section>
+
+    <!-- =================================================================
+         SEND TO WALLET  (SendWallet)
+         ================================================================= -->
+    <section class="screen screen-soft" id="screen-send-wallet" aria-label="Send to wallet">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Send to wallet</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll page-body" id="sendWalletBody"></div>
+      <div class="page-foot" id="sendWalletFoot"></div>
+    </section>
+
+    <!-- Recipients (Favourites | Recent) â€” used by Send to Bank and Send to Wallet -->
+    <section class="screen screen-soft" id="screen-recipients" aria-label="Recipients">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1 id="recipientsTitle">Recipients</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="page-body" style="flex:none;padding-bottom:4px">
+        <label class="search"><i data-icon="search"></i><input type="search" id="recSearch" autocomplete="off" placeholder="Search"></label>
+        <div class="seg" id="recTabs">
+          <button data-action="recTab" data-tab="favourites">Favourites</button>
+          <button data-action="recTab" data-tab="recent">Recent</button>
+        </div>
+      </div>
+      <div class="scroll page-body" id="recipientsBody"></div>
+    </section>
+
+    <!-- =================================================================
+         OWN ACCOUNT  (OwnAccount)
+         ================================================================= -->
+    <section class="screen screen-light" id="screen-own-account" aria-label="Own account transfer">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1>Own account</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll pay-body" id="ownBody"></div>
+      <div class="kb-foot" id="ownFoot"></div>
+    </section>
+
+    <!-- =================================================================
+         SHARED PAYMENT FLOW  (amount â†’ review â†’ mPIN â†’ receipt / failure)
+         ================================================================= -->
+    <section class="screen screen-light" id="screen-amount" aria-label="Enter amount">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1 id="amountTitle">Enter amount</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll pay-body" id="amountBody"></div>
+      <div class="kb-foot" id="amountFoot"></div>
+    </section>
+
+    <section class="screen screen-soft" id="screen-review" aria-label="Review">
+      <header class="appbar">
+        <button class="icon-btn" data-action="back" aria-label="Back"><i data-icon="chevronLeft"></i></button>
+        <h1 id="reviewTitle">Review</h1>
+        <span class="icon-btn ghost"></span>
+      </header>
+      <div class="scroll page-body" id="reviewBody"></div>
+      <div class="page-foot" id="reviewFoot"></div>
+    </section>
+
+    <!-- Payment / transfer sent (receipt) -->
+    <section class="screen screen-light screen-result screen-receipt" id="screen-success" aria-label="Payment sent">
+      <div class="scroll res-body" id="successBody"></div>
+      <div class="res-foot" id="successFoot"></div>
+    </section>
+
+    <!-- Payment / transfer not completed -->
+    <section class="screen screen-light screen-result" id="screen-failed" aria-label="Payment not completed">
+      <div class="scroll res-body" id="failedBody"></div>
+      <div class="res-foot" id="failedFoot"></div>
+    </section>
+
+    <!-- mPIN blocked -->
+    <section class="screen screen-light screen-result" id="screen-blocked" aria-label="mPIN blocked">
+      <div class="scroll res-body" id="blockedBody"></div>
+      <div class="res-foot" id="blockedFoot"></div>
+    </section>
+
+    <!-- overlays -->
+    <div class="loader" id="loader" hidden>
+      <div class="loader-card" role="status" aria-live="polite">
+        <div id="loaderIcon"></div>
+        <p id="loaderText">Please waitâ€¦</p>
+        <small id="loaderSub"></small>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="boot" id="boot">
+      <span class="spinner"></span>
+      <p>Loading mock dataâ€¦</p>
+    </div>
+  </div>
+</div>
+
+<script src="data/mock-data.js?v=20261022f"></script>
+<script src="assets/js/logo-data.js?v=20261022f"></script>
+<script src="assets/js/icons.js?v=20261022f"></script>
+<script src="assets/js/vendor/qrcode.min.js?v=20261022f"></script>
+<script src="assets/js/vendor/jsQR.min.js?v=20261022f"></script>
+<script src="assets/js/qr.js?v=20261022f"></script>
+<script src="assets/js/core.js?v=20261022f"></script>
+<script src="assets/js/payflow.js?v=20261022f"></script>
+<script src="assets/js/modules/auth.js?v=20261022f"></script>
+<script src="assets/js/modules/openaccount.js?v=20261022f"></script>
+<script src="assets/js/modules/cards.js?v=20261022f"></script>
+<script src="assets/js/modules/info.js?v=20261022f"></script>
+<script src="assets/js/modules/bundles.js?v=20261022f"></script>
+<script src="assets/js/modules/home.js?v=20261022f"></script>
+<script src="assets/js/modules/accounts.js?v=20261022f"></script>
+<script src="assets/js/modules/scanpay.js?v=20261022f"></script>
+<script src="assets/js/modules/bills.js?v=20261022f"></script>
+<script src="assets/js/modules/sendbank.js?v=20261022f"></script>
+<script src="assets/js/modules/sendwallet.js?v=20261022f"></script>
+<script src="assets/js/modules/recipients.js?v=20261022f"></script>
+<script src="assets/js/modules/ownaccount.js?v=20261022f"></script>
+<script src="assets/js/app.js?v=20261022f"></script>
+</body>
+</html>

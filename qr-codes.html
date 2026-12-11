@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exim Mobile · Test QR codes</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: #EEF3F9; color: #0E1A36; }
+    header { padding: 24px 20px 8px; max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0; font-size: 22px; color: #13306F; }
+    p.lead { margin: 6px 0 0; color: #5A6680; font-size: 14px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; padding: 16px 20px 40px; max-width: 1100px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 16px; padding: 16px; text-align: center; box-shadow: 0 6px 18px rgba(19,48,111,.08); }
+    .card img { width: 100%; max-width: 220px; image-rendering: pixelated; display: block; margin: 0 auto; }
+    .card h2 { font-size: 15px; margin: 10px 0 2px; color: #13306F; }
+    .card .lipa { font-size: 13px; font-weight: 600; color: #0E1A36; }
+    .card .note { font-size: 12px; color: #7A849C; margin-top: 4px; }
+    .tag { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+    .tag.success { background: #E7F6EE; color: #1E9E62; }
+    .tag.fail { background: #FDECEE; color: #D8343F; }
+    @media print { body { background: #fff; } .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Test QR codes</h1>
+    <p class="lead">Real QR codes for the mock merchants in <b>data/mock-data.json</b>. Scan them from this screen with the phone camera,
+      or long-press / right-click an image to save it and use <b>Upload from Gallery</b> in the app.</p>
+  </header>
+  <main class="grid" id="grid"></main>
+
+  <script src="data/mock-data.js"></script>
+  <script src="assets/js/vendor/qrcode.min.js"></script>
+  <script>
+    (function () {
+      var data = window.MOCK_DATA, grid = document.getElementById('grid');
+      var label = { success: 'Pays successfully', payment_failed: 'Payment fails (timeout)', lookup_failed: 'Merchant not found / inactive', invalid_qr: "Can't be used to pay" };
+      data.scanPay.qrCodes.forEach(function (q) {
+        var qr = qrcode(0, 'M'); qr.addData(q.payload); qr.make();
+        var m = /n=(\d+)/.exec(q.payload);
+        var card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = '<img alt="QR code for ' + q.label + '" src="' + qr.createDataURL(8, 4) + '">' +
+          '<h2>' + q.label + '</h2>' +
+          (m ? '<div class="lipa">Lipa Namba ' + m[1].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + '</div>' : '') +
+          '<div class="note">' + q.note + '</div>' +
+          '<span class="tag ' + (q.expected === 'success' ? 'success' : 'fail') + '">' + (label[q.expected] || q.expected) + '</span>';
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>
